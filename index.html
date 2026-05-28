@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduTask - 교육자를 위한 할일 관리</title>
-  <meta name="description" content="교육자를 위한 스마트 할일 관리 앱. 수업 준비, 과제 관리, 학사 일정을 한눈에 관리하세요." />
+  <title>WorkTask - 회사원을 위한 할일 관리</title>
+  <meta name="description" content="회사원을 위한 스마트 할일 관리 앱. 업무 보고, 회의, 프로젝트, 고객 응대를 한눈에 관리하세요." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,8 +16,8 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="logo">
-          <div class="logo-icon">📚</div>
-          <span class="logo-text">EduTask</span>
+          <div class="logo-icon">💼</div>
+          <span class="logo-text">WorkTask</span>
         </div>
         <button class="sidebar-toggle" id="sidebarToggle" aria-label="사이드바 닫기">✕</button>
       </div>
@@ -30,30 +30,30 @@
             <span class="cat-name">전체</span>
             <span class="cat-count" id="count-all">0</span>
           </li>
-          <li class="category-item" data-category="수업준비">
-            <span class="cat-icon">🎓</span>
-            <span class="cat-name">수업 준비</span>
-            <span class="cat-count" id="count-수업준비">0</span>
+          <li class="category-item" data-category="업무보고">
+            <span class="cat-icon">📊</span>
+            <span class="cat-name">업무 보고</span>
+            <span class="cat-count" id="count-업무보고">0</span>
           </li>
-          <li class="category-item" data-category="과제관리">
-            <span class="cat-icon">📝</span>
-            <span class="cat-name">과제 관리</span>
-            <span class="cat-count" id="count-과제관리">0</span>
+          <li class="category-item" data-category="회의">
+            <span class="cat-icon">🗣️</span>
+            <span class="cat-name">회의</span>
+            <span class="cat-count" id="count-회의">0</span>
           </li>
-          <li class="category-item" data-category="학부모상담">
-            <span class="cat-icon">👨‍👩‍👧</span>
-            <span class="cat-name">학부모 상담</span>
-            <span class="cat-count" id="count-학부모상담">0</span>
+          <li class="category-item" data-category="프로젝트">
+            <span class="cat-icon">🚀</span>
+            <span class="cat-name">프로젝트</span>
+            <span class="cat-count" id="count-프로젝트">0</span>
           </li>
-          <li class="category-item" data-category="행정업무">
-            <span class="cat-icon">🗂️</span>
-            <span class="cat-name">행정 업무</span>
-            <span class="cat-count" id="count-행정업무">0</span>
+          <li class="category-item" data-category="고객응대">
+            <span class="cat-icon">🤝</span>
+            <span class="cat-name">고객 응대</span>
+            <span class="cat-count" id="count-고객응대">0</span>
           </li>
-          <li class="category-item" data-category="연수">
-            <span class="cat-icon">🌱</span>
-            <span class="cat-name">연수/개발</span>
-            <span class="cat-count" id="count-연수">0</span>
+          <li class="category-item" data-category="문서작업">
+            <span class="cat-icon">📄</span>
+            <span class="cat-name">문서 작업</span>
+            <span class="cat-count" id="count-문서작업">0</span>
           </li>
           <li class="category-item" data-category="기타">
             <span class="cat-icon">📌</span>
@@ -205,11 +205,11 @@
           <div class="form-group">
             <label for="taskCategory">카테고리</label>
             <select id="taskCategory" class="form-select">
-              <option value="수업준비">🎓 수업 준비</option>
-              <option value="과제관리">📝 과제 관리</option>
-              <option value="학부모상담">👨‍👩‍👧 학부모 상담</option>
-              <option value="행정업무">🗂️ 행정 업무</option>
-              <option value="연수">🌱 연수/개발</option>
+              <option value="업무보고">📊 업무 보고</option>
+              <option value="회의">🗣️ 회의</option>
+              <option value="프로젝트">🚀 프로젝트</option>
+              <option value="고객응대">🤝 고객 응대</option>
+              <option value="문서작업">📄 문서 작업</option>
               <option value="기타">📌 기타</option>
             </select>
           </div>

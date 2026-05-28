@@ -1,5 +1,5 @@
 // ===== STATE =====
-let tasks = JSON.parse(localStorage.getItem('edutask_tasks') || '[]');
+let tasks = JSON.parse(localStorage.getItem('worktask_tasks') || '[]');
 let currentCategory = 'all';
 let currentPriority = 'all';
 let currentFilter = 'all';
@@ -35,13 +35,14 @@ function seedSampleTasks() {
   const add = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 
   tasks = [
-    { id: uid(), title: '3학년 수학 단원 평가 준비', desc: '덧셈·뺄셈 단원 평가 문제지 제작', category: '수업준비', priority: 'high', dueDate: fmt(add(today, 2)), dueTime: '09:00', completed: false, createdAt: Date.now() },
-    { id: uid(), title: '학기말 성적 처리', desc: 'NEIS에 성적 입력 및 통지표 출력', category: '행정업무', priority: 'high', dueDate: fmt(add(today, 5)), dueTime: '17:00', completed: false, createdAt: Date.now() - 1000 },
-    { id: uid(), title: '김민준 학부모 상담', desc: '학습 부진 관련 상담 일정', category: '학부모상담', priority: 'medium', dueDate: fmt(add(today, 1)), dueTime: '15:00', completed: false, createdAt: Date.now() - 2000 },
-    { id: uid(), title: '온라인 수업 콘텐츠 개발', desc: '구글 슬라이드 활용 디지털 수업자료', category: '수업준비', priority: 'medium', dueDate: fmt(add(today, 7)), dueTime: '', completed: false, createdAt: Date.now() - 3000 },
-    { id: uid(), title: '독서 활동 과제 채점', desc: '독후감 및 독서록 피드백 작성', category: '과제관리', priority: 'medium', dueDate: fmt(today), dueTime: '18:00', completed: false, createdAt: Date.now() - 4000 },
-    { id: uid(), title: '원격 연수 이수', desc: '2학기 직무 연수 15시간 완료', category: '연수', priority: 'low', dueDate: fmt(add(today, 14)), dueTime: '', completed: true, createdAt: Date.now() - 5000 },
-    { id: uid(), title: '학급 환경 정리', desc: '교실 게시판 및 사물함 정돈', category: '기타', priority: 'low', dueDate: fmt(add(today, -1)), dueTime: '', completed: true, createdAt: Date.now() - 6000 },
+    { id: uid(), title: '주간 업무 보고서 작성', desc: '이번 주 진행 현황 및 다음 주 계획 정리', category: '업무보고', priority: 'high', dueDate: fmt(add(today, 1)), dueTime: '09:00', completed: false, createdAt: Date.now() },
+    { id: uid(), title: '팀장 보고 자료 준비', desc: 'Q2 실적 데이터 취합 및 PPT 작성', category: '업무보고', priority: 'high', dueDate: fmt(add(today, 2)), dueTime: '14:00', completed: false, createdAt: Date.now() - 1000 },
+    { id: uid(), title: '전략 기획 회의', desc: '하반기 신규 사업 방향성 논의', category: '회의', priority: 'high', dueDate: fmt(today), dueTime: '15:00', completed: false, createdAt: Date.now() - 2000 },
+    { id: uid(), title: '신규 앱 개발 프로젝트 킥오프', desc: '프로젝트 일정·역할 분담 확정', category: '프로젝트', priority: 'high', dueDate: fmt(add(today, 3)), dueTime: '10:00', completed: false, createdAt: Date.now() - 3000 },
+    { id: uid(), title: 'A사 미팅 준비', desc: '제안서 최종 검토 및 샘플 준비', category: '고객응대', priority: 'medium', dueDate: fmt(add(today, 4)), dueTime: '11:00', completed: false, createdAt: Date.now() - 4000 },
+    { id: uid(), title: '계약서 검토 및 서명', desc: '법무팀 검토 후 날인 처리', category: '문서작업', priority: 'medium', dueDate: fmt(add(today, 5)), dueTime: '', completed: false, createdAt: Date.now() - 5000 },
+    { id: uid(), title: '온보딩 교육 자료 제작', desc: '신입사원 입사 OJT 자료 업데이트', category: '기타', priority: 'low', dueDate: fmt(add(today, 7)), dueTime: '', completed: false, createdAt: Date.now() - 6000 },
+    { id: uid(), title: '비품 발주 신청', desc: '사무용품 및 소모품 재고 확인 후 신청', category: '기타', priority: 'low', dueDate: fmt(add(today, -1)), dueTime: '', completed: true, createdAt: Date.now() - 7000 },
   ];
   save();
   render();
@@ -52,7 +53,7 @@ function uid() {
 }
 
 function save() {
-  localStorage.setItem('edutask_tasks', JSON.stringify(tasks));
+  localStorage.setItem('worktask_tasks', JSON.stringify(tasks));
 }
 
 // ===== BIND EVENTS =====
@@ -216,7 +217,7 @@ function renderStats() {
 }
 
 function renderCategoryCounts() {
-  const cats = ['all', '수업준비', '과제관리', '학부모상담', '행정업무', '연수', '기타'];
+  const cats = ['all', '업무보고', '회의', '프로젝트', '고객응대', '문서작업', '기타'];
   cats.forEach(c => {
     const el = document.getElementById('count-' + c);
     if (!el) return;
@@ -280,7 +281,7 @@ function renderTaskItem(t) {
     dueMeta = `<span class="meta-tag ${cls}">📅 ${label}</span>`;
   }
 
-  const catIcon = { 수업준비:'🎓', 과제관리:'📝', 학부모상담:'👨‍👩‍👧', 행정업무:'🗂️', 연수:'🌱', 기타:'📌' };
+  const catIcon = { 업무보고:'📊', 회의:'🗣️', 프로젝트:'🚀', 고객응대:'🤝', 문서작업:'📄', 기타:'📌' };
 
   return `
     <div class="todo-item priority-${t.priority} ${t.completed ? 'completed' : ''}">
@@ -422,7 +423,7 @@ function openModal() {
   document.getElementById('modalTitle').textContent = '새 할일 추가';
   document.getElementById('taskTitle').value = '';
   document.getElementById('taskDesc').value = '';
-  document.getElementById('taskCategory').value = '수업준비';
+  document.getElementById('taskCategory').value = '업무보고';
   document.getElementById('taskPriority').value = 'medium';
   document.getElementById('taskDueDate').value = '';
   document.getElementById('taskDueTime').value = '';
