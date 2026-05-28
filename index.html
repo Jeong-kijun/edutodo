@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTask - 교육자를 위한 할일 관리</title>
+  <meta name="description" content="교육자를 위한 스마트 할일 관리 앱. 수업 준비, 과제 관리, 학사 일정을 한눈에 관리하세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">📚</div>
+          <span class="logo-text">EduTask</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="사이드바 닫기">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-label">카테고리</p>
+        <ul class="category-list" id="categoryList">
+          <li class="category-item active" data-category="all">
+            <span class="cat-icon">📋</span>
+            <span class="cat-name">전체</span>
+            <span class="cat-count" id="count-all">0</span>
+          </li>
+          <li class="category-item" data-category="수업준비">
+            <span class="cat-icon">🎓</span>
+            <span class="cat-name">수업 준비</span>
+            <span class="cat-count" id="count-수업준비">0</span>
+          </li>
+          <li class="category-item" data-category="과제관리">
+            <span class="cat-icon">📝</span>
+            <span class="cat-name">과제 관리</span>
+            <span class="cat-count" id="count-과제관리">0</span>
+          </li>
+          <li class="category-item" data-category="학부모상담">
+            <span class="cat-icon">👨‍👩‍👧</span>
+            <span class="cat-name">학부모 상담</span>
+            <span class="cat-count" id="count-학부모상담">0</span>
+          </li>
+          <li class="category-item" data-category="행정업무">
+            <span class="cat-icon">🗂️</span>
+            <span class="cat-name">행정 업무</span>
+            <span class="cat-count" id="count-행정업무">0</span>
+          </li>
+          <li class="category-item" data-category="연수">
+            <span class="cat-icon">🌱</span>
+            <span class="cat-name">연수/개발</span>
+            <span class="cat-count" id="count-연수">0</span>
+          </li>
+          <li class="category-item" data-category="기타">
+            <span class="cat-icon">📌</span>
+            <span class="cat-name">기타</span>
+            <span class="cat-count" id="count-기타">0</span>
+          </li>
+        </ul>
+
+        <p class="nav-label">우선순위</p>
+        <ul class="priority-filter-list">
+          <li class="priority-filter-item active" data-priority="all" id="pf-all">전체</li>
+          <li class="priority-filter-item" data-priority="high" id="pf-high">🔴 높음</li>
+          <li class="priority-filter-item" data-priority="medium" id="pf-medium">🟡 보통</li>
+          <li class="priority-filter-item" data-priority="low" id="pf-low">🟢 낮음</li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-section">
+          <div class="progress-header">
+            <span>오늘의 달성률</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
+          <div class="header-title">
+            <h1 id="headerTitle">전체 할일</h1>
+            <p class="header-date" id="headerDate"></p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="할일 검색..." class="search-input" />
+          </div>
+          <button class="add-btn" id="addBtn" aria-label="할일 추가">
+            <span>+</span> 할일 추가
+          </button>
+        </div>
+      </header>
+
+      <!-- View Toggle Buttons -->
+      <div class="view-toggle-bar">
+        <div class="view-toggle-group">
+          <button class="view-toggle-btn active" id="listViewBtn" data-view="list">
+            <span class="toggle-icon">☰</span> 목록으로 보기
+          </button>
+          <button class="view-toggle-btn" id="calendarViewBtn" data-view="calendar">
+            <span class="toggle-icon">📅</span> 달력으로 보기
+          </button>
+        </div>
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all" id="filter-all">전체</button>
+          <button class="filter-btn" data-filter="active" id="filter-active">진행 중</button>
+          <button class="filter-btn" data-filter="completed" id="filter-completed">완료</button>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number" id="statTotal">0</div>
+          <div class="stat-label">전체</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statActive">0</div>
+          <div class="stat-label">진행 중</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statDone">0</div>
+          <div class="stat-label">완료</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statOverdue">0</div>
+          <div class="stat-label">마감 초과</div>
+        </div>
+      </div>
+
+      <!-- List View -->
+      <section class="view-section" id="listView">
+        <div class="todo-list" id="todoList">
+          <!-- Items rendered here -->
+        </div>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="empty-icon">📋</div>
+          <p>할일이 없습니다.</p>
+          <button class="add-btn" onclick="openModal()">+ 할일 추가</button>
+        </div>
+      </section>
+
+      <!-- Calendar View -->
+      <section class="view-section" id="calendarView" style="display:none;">
+        <div class="calendar-container">
+          <div class="calendar-header">
+            <button class="cal-nav-btn" id="prevMonth">&#8249;</button>
+            <h2 class="cal-title" id="calTitle"></h2>
+            <button class="cal-nav-btn" id="nextMonth">&#8250;</button>
+          </div>
+          <div class="calendar-weekdays">
+            <div class="weekday sun">일</div>
+            <div class="weekday">월</div>
+            <div class="weekday">화</div>
+            <div class="weekday">수</div>
+            <div class="weekday">목</div>
+            <div class="weekday">금</div>
+            <div class="weekday sat">토</div>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+        <div class="calendar-detail" id="calendarDetail" style="display:none;">
+          <div class="detail-header">
+            <h3 id="detailDate"></h3>
+            <button class="detail-close" id="detailClose">✕</button>
+          </div>
+          <div class="detail-list" id="detailList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none;">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">새 할일 추가</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="taskTitle">할일 제목 *</label>
+          <input type="text" id="taskTitle" placeholder="할일을 입력하세요..." class="form-input" />
+        </div>
+        <div class="form-group">
+          <label for="taskDesc">상세 설명</label>
+          <textarea id="taskDesc" placeholder="자세한 내용을 입력하세요..." class="form-textarea" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskCategory">카테고리</label>
+            <select id="taskCategory" class="form-select">
+              <option value="수업준비">🎓 수업 준비</option>
+              <option value="과제관리">📝 과제 관리</option>
+              <option value="학부모상담">👨‍👩‍👧 학부모 상담</option>
+              <option value="행정업무">🗂️ 행정 업무</option>
+              <option value="연수">🌱 연수/개발</option>
+              <option value="기타">📌 기타</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskPriority">우선순위</label>
+            <select id="taskPriority" class="form-select">
+              <option value="high">🔴 높음</option>
+              <option value="medium" selected>🟡 보통</option>
+              <option value="low">🟢 낮음</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskDueDate">마감일</label>
+            <input type="date" id="taskDueDate" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label for="taskDueTime">마감 시간</label>
+            <input type="time" id="taskDueTime" class="form-input" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="modalCancel">취소</button>
+        <button class="btn-save" id="modalSave">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="deleteOverlay" style="display:none;">
+    <div class="modal confirm-modal">
+      <div class="confirm-icon">🗑️</div>
+      <h3>할일을 삭제하시겠습니까?</h3>
+      <p>삭제된 항목은 복구할 수 없습니다.</p>
+      <div class="confirm-btns">
+        <button class="btn-cancel" id="deleteCancel">취소</button>
+        <button class="btn-danger" id="deleteConfirm">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
